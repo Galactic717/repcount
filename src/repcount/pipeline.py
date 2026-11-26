@@ -26,3 +26,8 @@ class Result:
     fps: float  # frames per second of the source video
     seconds: float  # wall time of the whole loop: decode, model, tracking, counting, drawing, encode
     model_ms: float  # mean model time per frame: preprocess + inference + postprocess
+    people: dict  # track id -> Person
+    main_id: int | None  # the person seen on the most frames; their count is the answer
+
+    @property
+    def reps(self) -> int:
