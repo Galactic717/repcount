@@ -97,3 +97,11 @@ Python 3.11 or newer. For an NVIDIA GPU install a CUDA build of PyTorch first, t
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu134   # skip for CPU only
 pip install -e ".[video]"
 repcount squat_side.webm --exercise squat --out annotated.mp4
+```
+
+```text
+6 squat reps (track id 1)
+rep bottoms at: 5.7s, 13.0s, 21.4s, 29.1s, 37.1s, 45.5s
+1524 frames in 19.6s: 77.8 FPS end to end, 10.1 ms model time per frame on 0
+```
+
