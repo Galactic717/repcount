@@ -8,3 +8,5 @@ reps from the knee or elbow angle. It can also write an annotated video.
 
 ![Two annotated frames: skeleton, track id, rep count and knee angle at the bottom of a squat and after standing up](docs/frame.jpg)
 
+<sub>Left: bottom of the second squat, knee at 38 degrees, count still 1. Right: standing again, count 2.
+Frames from "Kettlebell Racked Squats (side view)" by Taco Fleur, CC BY-SA 4.0, with the program's annotations.</sub>
