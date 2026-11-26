@@ -31,3 +31,9 @@ class RepCounter:
         """Feed the angle measured on one frame. Returns True when this frame completes a rep."""
         if math.isnan(angle):
             return False  # person or joint not visible: keep the state as it was
+        self.recent.append(angle)
+        smooth = median(self.recent)
+
+        if self.state == "down":
+            if smooth < self._low_angle:
+                self._low_angle, self._low_frame = smooth, frame
