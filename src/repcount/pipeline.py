@@ -64,3 +64,6 @@ def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None
         model_ms += sum(r.speed.values())
         if r.boxes.id is not None:
             for tid, kpts in zip(r.boxes.id.int().tolist(), r.keypoints.data.cpu().numpy(), strict=True):
+                person = people.setdefault(tid, Person(RepCounter(ex.down_below, ex.up_above)))
+                angle = pick_angle(kpts, ex.sides)
+                person.counter.update(n, angle)
