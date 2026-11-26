@@ -13,3 +13,9 @@ class RepCounter:
     keypoint jitter around one threshold cannot add extra reps (hysteresis). The state
     starts as unknown, so a video that begins at the bottom of a squat does not count a
     rep until the person has been seen at the top.
+    """
+
+    def __init__(self, down_below: float, up_above: float, window: int = 5):
+        if down_below >= up_above:
+            raise ValueError("down_below must be smaller than up_above")
+        self.down_below = down_below
