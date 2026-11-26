@@ -35,3 +35,5 @@ def test_joint_angle_zero_length_is_nan():
 def _person(conf_left, conf_right):
     """17 keypoints; left knee bent to 90 degrees, right leg straight."""
     kp = np.zeros((17, 3))
+    kp[11, :2], kp[13, :2], kp[15, :2] = (0, 0), (0, 10), (10, 10)  # left hip, knee, ankle
+    kp[12, :2], kp[14, :2], kp[16, :2] = (50, 0), (50, 10), (50, 20)  # right hip, knee, ankle
