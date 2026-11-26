@@ -76,3 +76,6 @@ def main():
             }
         )
         r = rows[-1]
+        print(f"{r['clip']}: counted {r['counted']} of {r['labeled']}, {r['fps_end_to_end']} FPS", flush=True)
+
+    total = {k: sum(r[k] for r in rows) for k in ("labeled", "counted", "tp", "fp", "fn", "frames")}
