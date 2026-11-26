@@ -52,3 +52,8 @@ the dark silhouette it reads the straight arm in the plank as about 146 degrees,
 threshold. The counter never sees the person come back up, so three reps merge with the one after them.
 The small model reads the plank as about 167 degrees and counts all six
 ([plot](docs/angles.png)). Lowering the threshold to 140 would fix the nano model on this clip,
+but that would be tuning on the test clips, so I left it as it was set.
+
+Limits I know about:
+
+- The angle is measured in 2D, so it depends on the camera. The clip filmed from behind still works
