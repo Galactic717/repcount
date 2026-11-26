@@ -34,3 +34,8 @@ def test_rep_is_counted_on_the_way_up_not_at_the_bottom():
 def test_noise_does_not_add_reps():
     rng = np.random.default_rng(0)
     angles = squat_signal(8) + rng.normal(0, 6, size=8 * 60)
+    assert run(RepCounter(100, 150), angles).count == 8
+
+
+def test_jitter_around_one_threshold_is_ignored():
+    # hovering around the lower threshold without ever standing up again is one rep at most
