@@ -19,3 +19,7 @@ class RepCounter:
         if down_below >= up_above:
             raise ValueError("down_below must be smaller than up_above")
         self.down_below = down_below
+        self.up_above = up_above
+        self.recent = deque(maxlen=window)  # last raw angles, for a median filter
+        self.state = None  # None (unknown), "up" or "down"
+        self.count = 0
