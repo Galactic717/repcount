@@ -10,3 +10,9 @@ reps from the knee or elbow angle. It can also write an annotated video.
 
 <sub>Left: bottom of the second squat, knee at 38 degrees, count still 1. Right: standing again, count 2.
 Frames from "Kettlebell Racked Squats (side view)" by Taco Fleur, CC BY-SA 4.0, with the program's annotations.</sub>
+
+## Results
+
+Four public clips, 20 reps labeled by hand (see [Test clips](#test-clips)). A counted rep is
+correct if it falls within 1.5 s of a labeled one.
+
