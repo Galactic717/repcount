@@ -89,3 +89,7 @@ def draw(r, people, frame, ex):
         return img
     for tid, (x1, y1, _, _) in zip(r.boxes.id.int().tolist(), r.boxes.xyxy.int().tolist(), strict=True):
         person = people[tid]
+        text = f"{ex.name}: {person.counter.count}"
+        if frame in person.angles:
+            text += f"  {ex.joint} {person.angles[frame]:.0f} deg"
+        org = (x1 + 4, max(y1 + 28, 28))
