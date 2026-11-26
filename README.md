@@ -32,3 +32,9 @@ PyTorch 2.15 with CUDA 13.4, Ultralytics 8.4.219. The GPU had nothing else runni
 | yolo26s-pose | Ryzen 7 7800X3D, 8 threads | 20.6 | 47.2 ms |
 
 End to end means reading the video, pose, tracking and counting (no annotated video written).
+Model time is the Ultralytics preprocess, inference and postprocess. Raw results per clip are in
+[results/](results/).
+
+What the numbers say:
+
+- The GPU is 2.2 times faster than the CPU with the nano model and 4.4 times with the small one.
