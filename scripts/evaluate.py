@@ -79,3 +79,6 @@ def main():
         print(f"{r['clip']}: counted {r['counted']} of {r['labeled']}, {r['fps_end_to_end']} FPS", flush=True)
 
     total = {k: sum(r[k] for r in rows) for k in ("labeled", "counted", "tp", "fp", "fn", "frames")}
+    total["exact_clips"] = sum(r["counted"] == r["labeled"] for r in rows)
+    total["mean_model_ms"] = round(sum(r["model_ms"] * r["frames"] for r in rows) / total["frames"], 2)
+    report = {
