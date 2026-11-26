@@ -20,3 +20,9 @@ def main():
         req = urllib.request.Request(clip["url"], headers={"User-Agent": "repcount-get-clips/0.1"})
         with urllib.request.urlopen(req) as r:
             path.write_bytes(r.read())
+        print(f"got {path.name} ({path.stat().st_size / 1e6:.1f} MB, {clip['license']}, {clip['author']})")
+        time.sleep(5)
+
+
+if __name__ == "__main__":
+    main()
