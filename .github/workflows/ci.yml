@@ -29,3 +29,6 @@ jobs:
       - name: Smoke test
         run: |
           docker run --rm --entrypoint python repcount -c "
+          import pathlib, cv2, ultralytics
+          from repcount.pipeline import run
+          img = cv2.imread(str(pathlib.Path(ultralytics.__file__).parent / 'assets' / 'zidane.jpg'))
