@@ -20,3 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main(result_path, image_path):
     report = json.loads(Path(result_path).read_text())
     labels = {c["file"]: c["labels"] for c in json.loads((ROOT / "data" / "clips.json").read_text())}
+    clips = report["clips"]
+    fig, axes = plt.subplots(len(clips), 1, figsize=(10, 2.3 * len(clips)), constrained_layout=True)
+    for ax, clip in zip(axes, clips, strict=True):
+        ex = EXERCISES[clip["exercise"]]
