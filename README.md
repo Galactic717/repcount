@@ -43,3 +43,8 @@ What the numbers say:
   kernels from Python, not to computation. Batching frames or a TensorRT export should help; I have
   not tried them yet.
 - So on a GPU the small model costs nothing extra, which is why it is the default. On a CPU the nano
+  model is twice as fast.
+
+![Knee and elbow angle over time for each clip, nano model](docs/angles_nano.png)
+
+The nano model missed 3 push-ups. Its elbow angle at the bottom is fine (52 to 62 degrees), but on
