@@ -54,3 +54,10 @@ def test_video_starting_at_the_bottom():
 
 
 def test_missing_frames_are_skipped():
+    angles = squat_signal(4).tolist()
+    for i in range(0, len(angles), 7):
+        angles[i] = math.nan
+    assert run(RepCounter(100, 150), angles).count == 4
+
+
+def test_rep_frames_point_at_the_bottom():
