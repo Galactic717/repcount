@@ -121,3 +121,5 @@ Reproduce the numbers above:
 ```bash
 pip install -e ".[video,dev]"
 python scripts/get_clips.py            # 4 clips from Wikimedia Commons, about 20 MB
+python scripts/evaluate.py --device 0                            # small model on the GPU
+python scripts/evaluate.py --device cpu --model yolo26n-pose.pt  # any model, any device
