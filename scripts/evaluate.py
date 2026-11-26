@@ -95,3 +95,7 @@ def main():
     (ROOT / "results" / name).write_text(json.dumps(report, indent=1))
 
     print(f"\n{args.model} on {report['hardware']}\n")
+    print("| clip | labeled | counted | matched | extra | missed | FPS end to end | model ms/frame |")
+    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for r in rows:
+        print(
