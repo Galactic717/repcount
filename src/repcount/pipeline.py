@@ -42,3 +42,8 @@ class Result:
 
 def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None, imgsz=640):
     ex = EXERCISES[exercise]
+    yolo = YOLO(model)
+    cap = cv2.VideoCapture(str(video))
+    if not cap.isOpened():
+        raise FileNotFoundError(f"cannot open video: {video}")
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
