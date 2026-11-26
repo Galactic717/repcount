@@ -71,3 +71,8 @@ def main():
                 "fps_end_to_end": round(res.frames / res.seconds, 1),
                 "model_ms": round(res.model_ms, 2),
                 "track_ids": len(res.people),
+                "angles": {f: round(a, 1) for f, a in main_person.angles.items()} if main_person else {},
+                "video_fps": res.fps,
+            }
+        )
+        r = rows[-1]
