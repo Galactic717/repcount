@@ -40,3 +40,6 @@ What the numbers say:
 - The GPU is 2.2 times faster than the CPU with the nano model and 4.4 times with the small one.
 - On the GPU both models take the same 9.9 ms. A forward pass on 8 frames takes as long as on one
   frame (13 ms either way), so at one frame per call the time goes to launching many small GPU
+  kernels from Python, not to computation. Batching frames or a TensorRT export should help; I have
+  not tried them yet.
+- So on a GPU the small model costs nothing extra, which is why it is the default. On a CPU the nano
