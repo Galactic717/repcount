@@ -6,3 +6,8 @@ build-backend = "hatchling.build"
 name = "repcount"
 version = "0.1.0"
 description = "Count squats and push-ups in a video with YOLO pose estimation and tracking"
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.11"
+# The counting logic needs only numpy. The video part (ultralytics, opencv, torch) is an extra,
+# so the unit tests run in CI without a 2 GB torch install.
