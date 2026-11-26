@@ -15,3 +15,8 @@ def joint_angle(a, b, c) -> float:
         return float("nan")
     cos = np.clip(np.dot(ba, bc) / norm, -1.0, 1.0)
     return float(np.degrees(np.arccos(cos)))
+
+
+def pick_angle(keypoints, joints, min_conf: float = 0.5) -> float:
+    """Measure one joint angle for a person, using the body side the model sees best.
+
