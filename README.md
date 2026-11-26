@@ -123,3 +123,11 @@ pip install -e ".[video,dev]"
 python scripts/get_clips.py            # 4 clips from Wikimedia Commons, about 20 MB
 python scripts/evaluate.py --device 0                            # small model on the GPU
 python scripts/evaluate.py --device cpu --model yolo26n-pose.pt  # any model, any device
+python scripts/plot_angles.py results/yolo26n-pose_gpu.json docs/angles_nano.png
+pytest
+```
+
+## Test clips
+
+| file | reps | view | source | license |
+| --- | ---: | --- | --- | --- |
