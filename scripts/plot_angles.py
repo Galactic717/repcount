@@ -24,3 +24,6 @@ def main(result_path, image_path):
     fig, axes = plt.subplots(len(clips), 1, figsize=(10, 2.3 * len(clips)), constrained_layout=True)
     for ax, clip in zip(axes, clips, strict=True):
         ex = EXERCISES[clip["exercise"]]
+        frames = sorted(int(f) for f in clip["angles"])
+        t = [f / clip["video_fps"] for f in frames]
+        ax.plot(t, [clip["angles"][str(f)] for f in frames], ".", ms=2, color="#2a6fbb")
