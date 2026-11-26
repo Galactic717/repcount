@@ -67,3 +67,11 @@ def test_rep_frames_point_at_the_bottom():
 
 def test_thresholds_must_leave_a_gap():
     with pytest.raises(ValueError):
+        RepCounter(150, 100)
+
+
+def test_match_reps_counts_hits_misses_and_extras():
+    assert match_reps([1.0, 5.2, 9.0], [1.1, 5.0, 7.0], tolerance=0.5) == (2, 1, 1)
+
+
+def test_match_reps_is_one_to_one():
