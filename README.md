@@ -48,3 +48,5 @@ What the numbers say:
 ![Knee and elbow angle over time for each clip, nano model](docs/angles_nano.png)
 
 The nano model missed 3 push-ups. Its elbow angle at the bottom is fine (52 to 62 degrees), but on
+the dark silhouette it reads the straight arm in the plank as about 146 degrees, under the 150
+threshold. The counter never sees the person come back up, so three reps merge with the one after them.
