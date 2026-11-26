@@ -84,3 +84,8 @@ def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None
 
 def draw(r, people, frame, ex):
     """Skeleton and boxes from Ultralytics, plus the rep count and joint angle per person."""
+    img = r.plot(conf=False)
+    if r.boxes.id is None:
+        return img
+    for tid, (x1, y1, _, _) in zip(r.boxes.id.int().tolist(), r.boxes.xyxy.int().tolist(), strict=True):
+        person = people[tid]
