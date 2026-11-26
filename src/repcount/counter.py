@@ -37,3 +37,9 @@ class RepCounter:
         if self.state == "down":
             if smooth < self._low_angle:
                 self._low_angle, self._low_frame = smooth, frame
+            if smooth > self.up_above:
+                self.state = "up"
+                self.count += 1
+                self.rep_frames.append(self._low_frame)
+                return True
+        elif smooth > self.up_above:
