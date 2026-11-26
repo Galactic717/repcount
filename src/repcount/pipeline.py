@@ -17,3 +17,10 @@ from .geometry import pick_angle
 class Person:
     counter: RepCounter
     seen: int = 0  # frames where the joint angle could be measured
+    angles: dict = field(default_factory=dict)  # frame index -> angle
+
+
+@dataclass
+class Result:
+    frames: int
+    fps: float  # frames per second of the source video
