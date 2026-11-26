@@ -10,3 +10,5 @@ def main(argv=None):
     p.add_argument("video", help="input video file")
     p.add_argument("--exercise", choices=sorted(EXERCISES), default="squat")
     p.add_argument("--out", help="write an annotated video here (.mp4)")
+    p.add_argument("--model", default="yolo26s-pose.pt", help="Ultralytics pose weights")
+    p.add_argument("--device", default=None, help="'cpu' or a CUDA index such as '0' (default: GPU if found)")
