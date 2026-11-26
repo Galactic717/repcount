@@ -24,3 +24,6 @@ class Exercise:
 # a squat counts when the knee bends to about 90-100 degrees, a push-up when the elbow
 # reaches about 90 degrees. A straight joint is about 180 degrees.
 EXERCISES = {
+    "squat": Exercise("squat", "knee", ((L_HIP, L_KNEE, L_ANKLE), (R_HIP, R_KNEE, R_ANKLE)), 100, 150),
+    "pushup": Exercise("pushup", "elbow", ((L_SHOULDER, L_ELBOW, L_WRIST), (R_SHOULDER, R_ELBOW, R_WRIST)), 90, 150),
+}
