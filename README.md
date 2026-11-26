@@ -131,3 +131,4 @@ pytest
 
 | file | reps | view | source | license |
 | --- | ---: | --- | --- | --- |
+| squat_side | 6 | side, silhouette against the sky | [Kettlebell Racked Squats (side view)](https://commons.wikimedia.org/wiki/File:Kettlebell_Racked_Squats_(side_view).webm), Taco Fleur | CC BY-SA 4.0 |
