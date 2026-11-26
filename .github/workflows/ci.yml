@@ -21,3 +21,7 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t repcount .
+      - run: docker run --rm repcount --help
+      # Full pipeline on CPU: downloads the pose weights, tracks and counts on a 1 s video made
