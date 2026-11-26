@@ -67,3 +67,7 @@ def main():
                 "fp": fp,
                 "fn": fn,
                 "rep_times": [round(t, 2) for t in res.rep_times],
+                "frames": res.frames,
+                "fps_end_to_end": round(res.frames / res.seconds, 1),
+                "model_ms": round(res.model_ms, 2),
+                "track_ids": len(res.people),
