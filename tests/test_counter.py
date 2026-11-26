@@ -44,3 +44,8 @@ def test_jitter_around_one_threshold_is_ignored():
 
 
 def test_half_rep_is_not_counted():
+    assert run(RepCounter(100, 150), squat_signal(3, bottom=115)).count == 0
+
+
+def test_video_starting_at_the_bottom():
+    # first frames are a deep squat; that half rep must not count
