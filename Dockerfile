@@ -10,3 +10,8 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
+WORKDIR /app
+# torch first, from the PyTorch index, so pip does not pull the default (larger) build
+RUN pip install --no-cache-dir torch==2.15.0 torchvision==0.29.2 --index-url ${TORCH_INDEX}
+
+COPY pyproject.toml README.md LICENSE ./
