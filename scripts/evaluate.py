@@ -47,3 +47,9 @@ def main():
     p.add_argument("--model", default="yolo26s-pose.pt")
     p.add_argument("--tolerance", type=float, default=1.5, help="seconds between a counted and a labeled rep")
     p.add_argument("--videos", action="store_true", help="also write annotated videos to out/")
+    args = p.parse_args()
+
+    rows = []
+    for clip in json.loads((ROOT / "data" / "clips.json").read_text()):
+        out = ROOT / "out" / f"{Path(clip['file']).stem}.mp4" if args.videos else None
+        if out:
