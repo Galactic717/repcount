@@ -45,3 +45,5 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--device", default="0")
     p.add_argument("--model", default="yolo26s-pose.pt")
+    p.add_argument("--tolerance", type=float, default=1.5, help="seconds between a counted and a labeled rep")
+    p.add_argument("--videos", action="store_true", help="also write annotated videos to out/")
