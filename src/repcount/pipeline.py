@@ -47,3 +47,6 @@ def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None
     if not cap.isOpened():
         raise FileNotFoundError(f"cannot open video: {video}")
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    size = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    writer = cv2.VideoWriter(str(out), cv2.VideoWriter_fourcc(*"mp4v"), fps, size) if out else None
+
