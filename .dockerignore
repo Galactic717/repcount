@@ -1,0 +1,12 @@
+.venv
+.git
+.github
+data
+out
+runs
+results
+docs
+tests
+*.pt
+*.mp4
+*.webm
