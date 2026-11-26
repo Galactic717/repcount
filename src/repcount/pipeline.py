@@ -37,3 +37,8 @@ class Result:
     def rep_times(self) -> list:
         if self.main_id is None:
             return []
+        return [f / self.fps for f in self.people[self.main_id].counter.rep_frames]
+
+
+def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None, imgsz=640):
+    ex = EXERCISES[exercise]
