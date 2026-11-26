@@ -65,3 +65,5 @@ Limits I know about:
 ## How it works
 
 1. **Pose.** `yolo26s-pose.pt` (or the smaller `yolo26n-pose.pt`) returns a box and 17 COCO keypoints (x, y, confidence) for each person.
+2. **Tracking.** `model.track(frame, persist=True, tracker="bytetrack.yaml")` keeps the tracker state
+   between frames, so each person keeps one ID. Every ID gets its own counter. The reported count
