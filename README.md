@@ -114,3 +114,10 @@ With Docker (CPU image; see the Dockerfile for a GPU build):
 ```bash
 docker build -t repcount .
 docker run --rm -v "$PWD:/work" repcount my_squats.mp4 --exercise squat --out annotated.mp4
+```
+
+Reproduce the numbers above:
+
+```bash
+pip install -e ".[video,dev]"
+python scripts/get_clips.py            # 4 clips from Wikimedia Commons, about 20 MB
