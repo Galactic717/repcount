@@ -72,3 +72,10 @@ def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None
                     person.angles[n] = angle
         if writer:
             writer.write(draw(r, people, n, ex))
+        n += 1
+    seconds = time.perf_counter() - start
+    cap.release()
+    if writer:
+        writer.release()
+
+    main_id = max(people, key=lambda t: people[t].seen) if people else None
