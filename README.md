@@ -28,3 +28,7 @@ PyTorch 2.15 with CUDA 13.4, Ultralytics 8.4.219. The GPU had nothing else runni
 | --- | --- | ---: | ---: |
 | yolo26n-pose | RTX 5080 | 90.7 | 9.9 ms |
 | yolo26s-pose | RTX 5080 | 90.3 | 9.9 ms |
+| yolo26n-pose | Ryzen 7 7800X3D, 8 threads | 40.6 | 23.5 ms |
+| yolo26s-pose | Ryzen 7 7800X3D, 8 threads | 20.6 | 47.2 ms |
+
+End to end means reading the video, pose, tracking and counting (no annotated video written).
