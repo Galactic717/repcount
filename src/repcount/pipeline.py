@@ -52,3 +52,10 @@ def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None
 
     # One untimed call first, so CUDA start-up and weight loading are not counted as FPS.
     yolo.predict(np.zeros((size[1], size[0], 3), np.uint8), device=device, imgsz=imgsz, verbose=False)
+
+    people, model_ms, n = {}, 0.0, 0
+    start = time.perf_counter()
+    while True:
+        ok, frame = cap.read()
+        if not ok:
+            break
