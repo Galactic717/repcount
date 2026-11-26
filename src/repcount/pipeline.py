@@ -50,3 +50,5 @@ def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None
     size = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     writer = cv2.VideoWriter(str(out), cv2.VideoWriter_fourcc(*"mp4v"), fps, size) if out else None
 
+    # One untimed call first, so CUDA start-up and weight loading are not counted as FPS.
+    yolo.predict(np.zeros((size[1], size[0], 3), np.uint8), device=device, imgsz=imgsz, verbose=False)
