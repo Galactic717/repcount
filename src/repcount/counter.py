@@ -23,3 +23,8 @@ class RepCounter:
         self.recent = deque(maxlen=window)  # last raw angles, for a median filter
         self.state = None  # None (unknown), "up" or "down"
         self.count = 0
+        self.rep_frames = []  # frame index of the lowest point of each counted rep
+        self._low_angle = math.inf
+        self._low_frame = -1
+
+    def update(self, frame: int, angle: float) -> bool:
