@@ -12,3 +12,8 @@ def main(argv=None):
     p.add_argument("--out", help="write an annotated video here (.mp4)")
     p.add_argument("--model", default="yolo26s-pose.pt", help="Ultralytics pose weights")
     p.add_argument("--device", default=None, help="'cpu' or a CUDA index such as '0' (default: GPU if found)")
+    p.add_argument("--imgsz", type=int, default=640, help="model input size in pixels")
+    args = p.parse_args(argv)
+
+    import torch  # imported here so that --help works fast
+
