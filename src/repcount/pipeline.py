@@ -59,3 +59,5 @@ def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None
         ok, frame = cap.read()
         if not ok:
             break
+        # persist=True keeps ByteTrack state between calls, so ids carry over frames
+        r = yolo.track(frame, persist=True, tracker="bytetrack.yaml", device=device, imgsz=imgsz, verbose=False)[0]
