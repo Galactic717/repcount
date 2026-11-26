@@ -61,3 +61,6 @@ def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None
             break
         # persist=True keeps ByteTrack state between calls, so ids carry over frames
         r = yolo.track(frame, persist=True, tracker="bytetrack.yaml", device=device, imgsz=imgsz, verbose=False)[0]
+        model_ms += sum(r.speed.values())
+        if r.boxes.id is not None:
+            for tid, kpts in zip(r.boxes.id.int().tolist(), r.keypoints.data.cpu().numpy(), strict=True):
