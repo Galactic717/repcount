@@ -25,3 +25,7 @@ jobs:
       - run: docker build -t repcount .
       - run: docker run --rm repcount --help
       # Full pipeline on CPU: downloads the pose weights, tracks and counts on a 1 s video made
+      # from a sample image that ships with Ultralytics. Nobody squats in it, so the count must be 0.
+      - name: Smoke test
+        run: |
+          docker run --rm --entrypoint python repcount -c "
