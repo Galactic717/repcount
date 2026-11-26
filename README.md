@@ -60,3 +60,8 @@ Limits I know about:
   because the camera is a little to the side. From straight in front or behind, a bending knee looks
   almost straight.
 - 4 clips and 20 reps, one person per clip. This shows the method works on these clips; it is not
+  a benchmark.
+
+## How it works
+
+1. **Pose.** `yolo26s-pose.pt` (or the smaller `yolo26n-pose.pt`) returns a box and 17 COCO keypoints (x, y, confidence) for each person.
