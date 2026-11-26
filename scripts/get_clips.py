@@ -13,3 +13,7 @@ def main():
     dest.mkdir(parents=True, exist_ok=True)
     for clip in json.loads((ROOT / "data" / "clips.json").read_text()):
         path = dest / clip["file"]
+        if path.exists():
+            print(f"have {path.name}")
+            continue
+        # Wikimedia asks scripts to send a User-Agent and not to download in parallel
