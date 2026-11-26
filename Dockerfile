@@ -15,3 +15,11 @@ WORKDIR /app
 RUN pip install --no-cache-dir torch==2.15.0 torchvision==0.29.2 --index-url ${TORCH_INDEX}
 
 COPY pyproject.toml README.md LICENSE ./
+COPY src ./src
+RUN pip install --no-cache-dir ".[video]" \
+    && yolo settings sync=False
+
+# weights are downloaded on first run into /work, mount it to keep them between runs
+WORKDIR /work
+ENTRYPOINT ["repcount"]
+CMD ["--help"]
