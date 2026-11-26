@@ -17,3 +17,7 @@ def main(argv=None):
 
     import torch  # imported here so that --help works fast
 
+    from .pipeline import run
+
+    device = args.device or ("0" if torch.cuda.is_available() else "cpu")
+    res = run(args.video, args.exercise, args.model, device, args.out, args.imgsz)
