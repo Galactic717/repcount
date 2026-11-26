@@ -31,3 +31,9 @@ class Result:
 
     @property
     def reps(self) -> int:
+        return self.people[self.main_id].counter.count if self.main_id is not None else 0
+
+    @property
+    def rep_times(self) -> list:
+        if self.main_id is None:
+            return []
