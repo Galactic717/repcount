@@ -75,3 +75,9 @@ def test_match_reps_counts_hits_misses_and_extras():
 
 
 def test_match_reps_is_one_to_one():
+    # two predictions near the same label: only one can match it
+    assert match_reps([2.0, 2.2], [2.1], tolerance=0.5) == (1, 1, 0)
+
+
+def test_match_reps_empty():
+    assert match_reps([], [1.0, 2.0], tolerance=1.0) == (0, 0, 2)
