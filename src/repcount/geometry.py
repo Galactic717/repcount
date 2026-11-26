@@ -22,3 +22,5 @@ def pick_angle(keypoints, joints, min_conf: float = 0.5) -> float:
 
     keypoints: array of shape (17, 3) with x, y and confidence for each COCO keypoint.
     joints: one (a, b, c) index triple per body side, for example the left and the
+    right hip, knee and ankle. A side is used only if all three of its points have
+    confidence >= min_conf. Among usable sides the one whose weakest point is the most
