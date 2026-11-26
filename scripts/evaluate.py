@@ -56,3 +56,9 @@ def main():
             out.parent.mkdir(exist_ok=True)
         res = run(ROOT / "data" / "clips" / clip["file"], clip["exercise"], args.model, args.device, out)
         tp, fp, fn = match_reps(res.rep_times, clip["labels"], args.tolerance)
+        main_person = res.people.get(res.main_id)
+        rows.append(
+            {
+                "clip": clip["file"],
+                "exercise": clip["exercise"],
+                "labeled": len(clip["labels"]),
