@@ -136,3 +136,5 @@ pytest
 | squat_demo | 2 | from behind, barbell, moving camera | [Squat - exercise demonstration video](https://commons.wikimedia.org/wiki/File:Squat_-_exercise_demonstration_video.webm), FitnessScape | CC BY 3.0 |
 | pushup_interval | 6 | side, silhouette, long plank holds | [Interval Push-ups](https://commons.wikimedia.org/wiki/File:Interval_Push-ups.webm), Taco Fleur | CC BY-SA 4.0 |
 
+The videos and model weights are not in this repository. `data/clips.json` has the download links and
+the hand labels. `docs/frame.jpg` shows two frames of the first clip with annotations added and is shared
