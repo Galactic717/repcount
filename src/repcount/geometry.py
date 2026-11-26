@@ -6,3 +6,7 @@ import numpy as np
 def joint_angle(a, b, c) -> float:
     """Angle at point b between the segments b-a and b-c, in degrees (0 to 180).
 
+    Returns nan when one of the segments has zero length.
+    """
+    ba = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
+    bc = np.asarray(c, dtype=float) - np.asarray(b, dtype=float)
