@@ -33,3 +33,6 @@ def main(result_path, image_path):
             ax.axvline(x, color="#2e9e5b", lw=6, alpha=0.25)
         ax.plot(clip["rep_times"], [ex.down_below - 15] * len(clip["rep_times"]), "v", color="#d1495b", ms=7)
         ax.set_ylim(0, 185)
+        ax.set_ylabel(f"{ex.joint} angle")
+        ax.set_title(f"{clip['clip']}: {clip['counted']} counted, {clip['labeled']} labeled", fontsize=10, loc="left")
+    axes[-1].set_xlabel("seconds")
