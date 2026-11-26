@@ -91,3 +91,7 @@ def main():
         "clips": rows,
     }
     name = f"{Path(args.model).stem}_{'cpu' if args.device == 'cpu' else 'gpu'}.json"
+    (ROOT / "results").mkdir(exist_ok=True)
+    (ROOT / "results" / name).write_text(json.dumps(report, indent=1))
+
+    print(f"\n{args.model} on {report['hardware']}\n")
