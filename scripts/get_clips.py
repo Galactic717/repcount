@@ -17,3 +17,6 @@ def main():
             print(f"have {path.name}")
             continue
         # Wikimedia asks scripts to send a User-Agent and not to download in parallel
+        req = urllib.request.Request(clip["url"], headers={"User-Agent": "repcount-get-clips/0.1"})
+        with urllib.request.urlopen(req) as r:
+            path.write_bytes(r.read())
