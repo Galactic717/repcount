@@ -16,3 +16,7 @@ Frames from "Kettlebell Racked Squats (side view)" by Taco Fleur, CC BY-SA 4.0, 
 Four public clips, 20 reps labeled by hand (see [Test clips](#test-clips)). A counted rep is
 correct if it falls within 1.5 s of a labeled one.
 
+| pose model | counted | correct | extra | missed | clips exactly right |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| yolo26s-pose (default) | 20 | 20 | 0 | 0 | 4 of 4 |
+| yolo26n-pose | 17 | 17 | 0 | 3 | 3 of 4 |
