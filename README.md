@@ -105,3 +105,6 @@ rep bottoms at: 5.7s, 13.0s, 21.4s, 29.1s, 37.1s, 45.5s
 1524 frames in 19.6s: 77.8 FPS end to end, 10.1 ms model time per frame on 0
 ```
 
+The pose weights download on the first run (24 MB for the small model, 8 MB for nano). Options:
+`--exercise squat|pushup`, `--device cpu|0`, `--model yolo26n-pose.pt` (faster on a CPU),
+`--imgsz 640`.
