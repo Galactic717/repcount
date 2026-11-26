@@ -38,3 +38,5 @@ Model time is the Ultralytics preprocess, inference and postprocess. Raw results
 What the numbers say:
 
 - The GPU is 2.2 times faster than the CPU with the nano model and 4.4 times with the small one.
+- On the GPU both models take the same 9.9 ms. A forward pass on 8 frames takes as long as on one
+  frame (13 ms either way), so at one frame per call the time goes to launching many small GPU
