@@ -39,3 +39,8 @@ def test_noise_does_not_add_reps():
 
 def test_jitter_around_one_threshold_is_ignored():
     # hovering around the lower threshold without ever standing up again is one rep at most
+    angles = [170] * 10 + [101, 99, 101, 99, 98, 102, 97] * 10 + [170] * 10
+    assert run(RepCounter(100, 150), angles).count == 1
+
+
+def test_half_rep_is_not_counted():
