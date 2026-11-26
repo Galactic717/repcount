@@ -86,3 +86,8 @@ def main():
         "device": args.device,
         "hardware": hardware(args.device),
         "versions": {"torch": torch.__version__, "ultralytics": ultralytics.__version__},
+        "tolerance_s": args.tolerance,
+        "total": total,
+        "clips": rows,
+    }
+    name = f"{Path(args.model).stem}_{'cpu' if args.device == 'cpu' else 'gpu'}.json"
