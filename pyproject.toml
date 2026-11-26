@@ -1,0 +1,8 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "repcount"
+version = "0.1.0"
+description = "Count squats and push-ups in a video with YOLO pose estimation and tracking"
