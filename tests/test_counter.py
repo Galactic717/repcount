@@ -21,3 +21,9 @@ def run(counter, angles):
 
 def test_counts_clean_reps():
     assert run(RepCounter(100, 150), squat_signal(5)).count == 5
+
+
+def test_rep_is_counted_on_the_way_up_not_at_the_bottom():
+    c = RepCounter(100, 150)
+    events = [c.update(i, float(a)) for i, a in enumerate(squat_signal(1))]
+    first = events.index(True)
