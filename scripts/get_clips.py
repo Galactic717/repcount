@@ -6,3 +6,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    dest = ROOT / "data" / "clips"
+    dest.mkdir(parents=True, exist_ok=True)
+    for clip in json.loads((ROOT / "data" / "clips.json").read_text()):
+        path = dest / clip["file"]
