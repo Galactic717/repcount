@@ -30,3 +30,6 @@ def main(result_path, image_path):
         ax.axhline(ex.down_below, color="#999", lw=1, ls="--")
         ax.axhline(ex.up_above, color="#999", lw=1, ls="--")
         for x in labels[clip["clip"]]:
+            ax.axvline(x, color="#2e9e5b", lw=6, alpha=0.25)
+        ax.plot(clip["rep_times"], [ex.down_below - 15] * len(clip["rep_times"]), "v", color="#d1495b", ms=7)
+        ax.set_ylim(0, 185)
