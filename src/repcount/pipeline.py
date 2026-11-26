@@ -24,3 +24,5 @@ class Person:
 class Result:
     frames: int
     fps: float  # frames per second of the source video
+    seconds: float  # wall time of the whole loop: decode, model, tracking, counting, drawing, encode
+    model_ms: float  # mean model time per frame: preprocess + inference + postprocess
