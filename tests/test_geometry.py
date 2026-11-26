@@ -24,3 +24,8 @@ def test_joint_angle_ignores_order_of_outer_points():
     assert joint_angle((3, 1), (0, 0), (-2, 5)) == pytest.approx(joint_angle((-2, 5), (0, 0), (3, 1)))
 
 
+def test_joint_angle_ignores_scale():
+    assert joint_angle((1, 2), (0, 0), (3, -1)) == pytest.approx(joint_angle((100, 200), (0, 0), (30, -10)))
+
+
+def test_joint_angle_zero_length_is_nan():
