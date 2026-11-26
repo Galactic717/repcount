@@ -23,3 +23,8 @@ correct if it falls within 1.5 s of a labeled one.
 
 Speed on the same 4,126 frames (640x480 and 1280x720 video, one frame at a time), Windows 11,
 PyTorch 2.15 with CUDA 13.4, Ultralytics 8.4.219. The GPU had nothing else running during the test.
+
+| pose model | device | FPS end to end | model time per frame |
+| --- | --- | ---: | ---: |
+| yolo26n-pose | RTX 5080 | 90.7 | 9.9 ms |
+| yolo26s-pose | RTX 5080 | 90.3 | 9.9 ms |
