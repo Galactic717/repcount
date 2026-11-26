@@ -84,3 +84,5 @@ Limits I know about:
    | push-up | elbow | 90 | 150 |
 
    The thresholds come from how these movements are usually judged and were fixed before any clip was run.
+5. **Checking.** Each clip was labeled by hand from frame strips (2 to 4 frames per second) with the
+   time of the bottom of every rep, before the counter was run on it. A counted rep matches a label
