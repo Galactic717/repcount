@@ -93,3 +93,6 @@ def draw(r, people, frame, ex):
         if frame in person.angles:
             text += f"  {ex.joint} {person.angles[frame]:.0f} deg"
         org = (x1 + 4, max(y1 + 28, 28))
+        cv2.putText(img, text, org, cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 0), 4, cv2.LINE_AA)
+        cv2.putText(img, text, org, cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2, cv2.LINE_AA)
+    return img
