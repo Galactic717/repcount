@@ -108,3 +108,9 @@ rep bottoms at: 5.7s, 13.0s, 21.4s, 29.1s, 37.1s, 45.5s
 The pose weights download on the first run (24 MB for the small model, 8 MB for nano). Options:
 `--exercise squat|pushup`, `--device cpu|0`, `--model yolo26n-pose.pt` (faster on a CPU),
 `--imgsz 640`.
+
+With Docker (CPU image; see the Dockerfile for a GPU build):
+
+```bash
+docker build -t repcount .
+docker run --rm -v "$PWD:/work" repcount my_squats.mp4 --exercise squat --out annotated.mp4
