@@ -50,3 +50,5 @@ What the numbers say:
 The nano model missed 3 push-ups. Its elbow angle at the bottom is fine (52 to 62 degrees), but on
 the dark silhouette it reads the straight arm in the plank as about 146 degrees, under the 150
 threshold. The counter never sees the person come back up, so three reps merge with the one after them.
+The small model reads the plank as about 167 degrees and counts all six
+([plot](docs/angles.png)). Lowering the threshold to 140 would fix the nano model on this clip,
