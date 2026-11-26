@@ -2,3 +2,5 @@
 
 [![CI](https://github.com/Galactic717/repcount/actions/workflows/ci.yml/badge.svg)](https://github.com/Galactic717/repcount/actions/workflows/ci.yml)
 
+Counts squats and push-ups in a video. YOLO26 pose finds 17 body keypoints for every person,
+ByteTrack keeps the same ID on each person from frame to frame, and a small state machine counts
