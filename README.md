@@ -92,3 +92,8 @@ Limits I know about:
 ## Run it
 
 Python 3.11 or newer. For an NVIDIA GPU install a CUDA build of PyTorch first, then the package:
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu134   # skip for CPU only
+pip install -e ".[video]"
+repcount squat_side.webm --exercise squat --out annotated.mp4
