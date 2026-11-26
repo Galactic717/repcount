@@ -11,3 +11,9 @@ def match_reps(predicted, labeled, tolerance: float):
     """
     unused = list(labeled)
     tp = 0
+    for t in sorted(predicted):
+        near = [x for x in unused if abs(x - t) <= tolerance]
+        if near:
+            unused.remove(min(near, key=lambda x: abs(x - t)))
+            tp += 1
+    return tp, len(predicted) - tp, len(unused)
