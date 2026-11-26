@@ -15,3 +15,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 from repcount.exercises import EXERCISES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def main(result_path, image_path):
+    report = json.loads(Path(result_path).read_text())
+    labels = {c["file"]: c["labels"] for c in json.loads((ROOT / "data" / "clips.json").read_text())}
