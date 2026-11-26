@@ -37,3 +37,12 @@ def _person(conf_left, conf_right):
     kp = np.zeros((17, 3))
     kp[11, :2], kp[13, :2], kp[15, :2] = (0, 0), (0, 10), (10, 10)  # left hip, knee, ankle
     kp[12, :2], kp[14, :2], kp[16, :2] = (50, 0), (50, 10), (50, 20)  # right hip, knee, ankle
+    kp[[11, 13, 15], 2] = conf_left
+    kp[[12, 14, 16], 2] = conf_right
+    return kp
+
+
+KNEES = ((11, 13, 15), (12, 14, 16))
+
+
+def test_pick_angle_uses_the_more_confident_side():
