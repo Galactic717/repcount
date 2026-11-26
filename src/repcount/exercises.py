@@ -15,3 +15,9 @@ L_ANKLE, R_ANKLE = 15, 16
 class Exercise:
     name: str
     joint: str  # name of the measured angle, shown on the video
+    sides: tuple  # (a, b, c) keypoint triple for the left and the right side
+    down_below: float  # degrees
+    up_above: float  # degrees
+
+
+# Thresholds were set from how the movement is usually judged, before any clip was run:
