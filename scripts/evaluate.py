@@ -62,3 +62,8 @@ def main():
                 "clip": clip["file"],
                 "exercise": clip["exercise"],
                 "labeled": len(clip["labels"]),
+                "counted": res.reps,
+                "tp": tp,
+                "fp": fp,
+                "fn": fn,
+                "rep_times": [round(t, 2) for t in res.rep_times],
