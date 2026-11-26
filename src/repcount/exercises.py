@@ -21,3 +21,6 @@ class Exercise:
 
 
 # Thresholds were set from how the movement is usually judged, before any clip was run:
+# a squat counts when the knee bends to about 90-100 degrees, a push-up when the elbow
+# reaches about 90 degrees. A straight joint is about 180 degrees.
+EXERCISES = {
