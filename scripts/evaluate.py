@@ -53,3 +53,6 @@ def main():
     for clip in json.loads((ROOT / "data" / "clips.json").read_text()):
         out = ROOT / "out" / f"{Path(clip['file']).stem}.mp4" if args.videos else None
         if out:
+            out.parent.mkdir(exist_ok=True)
+        res = run(ROOT / "data" / "clips" / clip["file"], clip["exercise"], args.model, args.device, out)
+        tp, fp, fn = match_reps(res.rep_times, clip["labels"], args.tolerance)
