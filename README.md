@@ -79,3 +79,8 @@ Limits I know about:
    bottom of a squat does not count half a rep.
 
    | exercise | angle | down below | up above |
+   | --- | --- | ---: | ---: |
+   | squat | knee | 100 | 150 |
+   | push-up | elbow | 90 | 150 |
+
+   The thresholds come from how these movements are usually judged and were fixed before any clip was run.
