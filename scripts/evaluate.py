@@ -99,3 +99,10 @@ def main():
     print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for r in rows:
         print(
+            f"| {r['clip']} | {r['labeled']} | {r['counted']} | {r['tp']} | {r['fp']} | {r['fn']} "
+            f"| {r['fps_end_to_end']} | {r['model_ms']} |"
+        )
+
+
+if __name__ == "__main__":
+    main()
