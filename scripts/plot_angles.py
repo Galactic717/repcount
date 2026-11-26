@@ -27,3 +27,6 @@ def main(result_path, image_path):
         frames = sorted(int(f) for f in clip["angles"])
         t = [f / clip["video_fps"] for f in frames]
         ax.plot(t, [clip["angles"][str(f)] for f in frames], ".", ms=2, color="#2a6fbb")
+        ax.axhline(ex.down_below, color="#999", lw=1, ls="--")
+        ax.axhline(ex.up_above, color="#999", lw=1, ls="--")
+        for x in labels[clip["clip"]]:
