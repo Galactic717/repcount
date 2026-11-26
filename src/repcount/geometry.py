@@ -10,3 +10,8 @@ def joint_angle(a, b, c) -> float:
     """
     ba = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
     bc = np.asarray(c, dtype=float) - np.asarray(b, dtype=float)
+    norm = np.linalg.norm(ba) * np.linalg.norm(bc)
+    if norm == 0:
+        return float("nan")
+    cos = np.clip(np.dot(ba, bc) / norm, -1.0, 1.0)
+    return float(np.degrees(np.arccos(cos)))
