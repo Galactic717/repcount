@@ -28,3 +28,6 @@ class RepCounter:
         self._low_frame = -1
 
     def update(self, frame: int, angle: float) -> bool:
+        """Feed the angle measured on one frame. Returns True when this frame completes a rep."""
+        if math.isnan(angle):
+            return False  # person or joint not visible: keep the state as it was
