@@ -133,3 +133,4 @@ pytest
 | --- | ---: | --- | --- | --- |
 | squat_side | 6 | side, silhouette against the sky | [Kettlebell Racked Squats (side view)](https://commons.wikimedia.org/wiki/File:Kettlebell_Racked_Squats_(side_view).webm), Taco Fleur | CC BY-SA 4.0 |
 | squat_raise | 6 | side, gym, holds the bottom up to 2.5 s | [Squat and Frontal Raise](https://commons.wikimedia.org/wiki/File:Squat_and_Frontal_Raise.webm), Taco Fleur | CC BY-SA 4.0 |
+| squat_demo | 2 | from behind, barbell, moving camera | [Squat - exercise demonstration video](https://commons.wikimedia.org/wiki/File:Squat_-_exercise_demonstration_video.webm), FitnessScape | CC BY 3.0 |
