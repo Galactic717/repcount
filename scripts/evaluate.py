@@ -30,3 +30,11 @@ def cpu_name():
         for line in Path("/proc/cpuinfo").read_text().splitlines():
             if line.startswith("model name"):
                 return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return platform.processor()
+
+
+def hardware(device):
+    if device != "cpu":
+        return torch.cuda.get_device_name(int(device))
