@@ -67,3 +67,8 @@ def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None
                 person = people.setdefault(tid, Person(RepCounter(ex.down_below, ex.up_above)))
                 angle = pick_angle(kpts, ex.sides)
                 person.counter.update(n, angle)
+                if not math.isnan(angle):
+                    person.seen += 1
+                    person.angles[n] = angle
+        if writer:
+            writer.write(draw(r, people, n, ex))
