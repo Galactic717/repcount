@@ -36,3 +36,9 @@ def main(result_path, image_path):
         ax.set_ylabel(f"{ex.joint} angle")
         ax.set_title(f"{clip['clip']}: {clip['counted']} counted, {clip['labeled']} labeled", fontsize=10, loc="left")
     axes[-1].set_xlabel("seconds")
+    fig.suptitle("blue: measured angle, dashed: thresholds, green: hand label, red: counted rep", fontsize=9)
+    fig.savefig(image_path, dpi=110)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
