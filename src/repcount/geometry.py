@@ -20,3 +20,5 @@ def joint_angle(a, b, c) -> float:
 def pick_angle(keypoints, joints, min_conf: float = 0.5) -> float:
     """Measure one joint angle for a person, using the body side the model sees best.
 
+    keypoints: array of shape (17, 3) with x, y and confidence for each COCO keypoint.
+    joints: one (a, b, c) index triple per body side, for example the left and the
