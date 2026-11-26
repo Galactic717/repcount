@@ -73,3 +73,5 @@ Limits I know about:
    three points the model is most sure about (all three at confidence 0.5 or higher), because from
    the side one leg or arm is usually hidden.
 4. **Counting.** The angle goes through a median of the last 5 frames to remove single-frame jumps.
+   Then a rep is up, down, up again: it starts when the angle drops below the lower threshold and is
+   counted when it rises above the upper one. Nothing changes between the two thresholds, so noise
