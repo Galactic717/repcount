@@ -18,3 +18,9 @@ from repcount.geometry import joint_angle, pick_angle
 )
 def test_joint_angle(a, b, c, expected):
     assert joint_angle(a, b, c) == pytest.approx(expected, abs=1e-6)
+
+
+def test_joint_angle_ignores_order_of_outer_points():
+    assert joint_angle((3, 1), (0, 0), (-2, 5)) == pytest.approx(joint_angle((-2, 5), (0, 0), (3, 1)))
+
+
