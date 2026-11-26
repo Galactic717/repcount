@@ -86,3 +86,9 @@ Limits I know about:
    The thresholds come from how these movements are usually judged and were fixed before any clip was run.
 5. **Checking.** Each clip was labeled by hand from frame strips (2 to 4 frames per second) with the
    time of the bottom of every rep, before the counter was run on it. A counted rep matches a label
+   if it is within 1.5 s, one to one. That way a missed rep and an extra rep cannot cancel out in
+   the total.
+
+## Run it
+
+Python 3.11 or newer. For an NVIDIA GPU install a CUDA build of PyTorch first, then the package:
