@@ -79,3 +79,8 @@ def run(video, exercise="squat", model="yolo26s-pose.pt", device="cpu", out=None
         writer.release()
 
     main_id = max(people, key=lambda t: people[t].seen) if people else None
+    return Result(n, fps, seconds, model_ms / max(n, 1), people, main_id)
+
+
+def draw(r, people, frame, ex):
+    """Skeleton and boxes from Ultralytics, plus the rep count and joint angle per person."""
