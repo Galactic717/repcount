@@ -10,3 +10,6 @@ class RepCounter:
 
     A rep starts when the smoothed angle drops below `down_below` and is counted when it
     climbs back above `up_above`. Angles between the two thresholds change nothing, so
+    keypoint jitter around one threshold cannot add extra reps (hysteresis). The state
+    starts as unknown, so a video that begins at the bottom of a squat does not count a
+    rep until the person has been seen at the top.
