@@ -61,3 +61,9 @@ def test_missing_frames_are_skipped():
 
 
 def test_rep_frames_point_at_the_bottom():
+    c = run(RepCounter(100, 150), squat_signal(3))
+    assert c.rep_frames == pytest.approx([30, 90, 150], abs=3)
+
+
+def test_thresholds_must_leave_a_gap():
+    with pytest.raises(ValueError):
