@@ -49,3 +49,8 @@ def test_half_rep_is_not_counted():
 
 def test_video_starting_at_the_bottom():
     # first frames are a deep squat; that half rep must not count
+    angles = [80] * 20 + list(np.linspace(80, 170, 20)) + list(squat_signal(2))
+    assert run(RepCounter(100, 150), angles).count == 2
+
+
+def test_missing_frames_are_skipped():
