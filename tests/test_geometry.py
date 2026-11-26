@@ -46,3 +46,9 @@ KNEES = ((11, 13, 15), (12, 14, 16))
 
 
 def test_pick_angle_uses_the_more_confident_side():
+    assert pick_angle(_person(0.9, 0.6), KNEES) == pytest.approx(90)
+    assert pick_angle(_person(0.6, 0.9), KNEES) == pytest.approx(180)
+
+
+def test_pick_angle_skips_side_with_one_weak_point():
+    kp = _person(0.9, 0.95)
