@@ -57,3 +57,6 @@ but that would be tuning on the test clips, so I left it as it was set.
 Limits I know about:
 
 - The angle is measured in 2D, so it depends on the camera. The clip filmed from behind still works
+  because the camera is a little to the side. From straight in front or behind, a bending knee looks
+  almost straight.
+- 4 clips and 20 reps, one person per clip. This shows the method works on these clips; it is not
