@@ -27,3 +27,10 @@ def test_rep_is_counted_on_the_way_up_not_at_the_bottom():
     c = RepCounter(100, 150)
     events = [c.update(i, float(a)) for i, a in enumerate(squat_signal(1))]
     first = events.index(True)
+    assert first > 30  # the bottom of the cosine is frame 30
+    assert sum(events) == 1
+
+
+def test_noise_does_not_add_reps():
+    rng = np.random.default_rng(0)
+    angles = squat_signal(8) + rng.normal(0, 6, size=8 * 60)
