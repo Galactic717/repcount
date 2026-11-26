@@ -21,3 +21,6 @@ def main(argv=None):
 
     device = args.device or ("0" if torch.cuda.is_available() else "cpu")
     res = run(args.video, args.exercise, args.model, device, args.out, args.imgsz)
+    print(f"{res.reps} {args.exercise} reps (track id {res.main_id})")
+    print(f"rep bottoms at: {', '.join(f'{t:.1f}s' for t in res.rep_times) or '-'}")
+    print(
