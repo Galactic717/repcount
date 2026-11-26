@@ -82,3 +82,7 @@ def main():
     total["exact_clips"] = sum(r["counted"] == r["labeled"] for r in rows)
     total["mean_model_ms"] = round(sum(r["model_ms"] * r["frames"] for r in rows) / total["frames"], 2)
     report = {
+        "model": args.model,
+        "device": args.device,
+        "hardware": hardware(args.device),
+        "versions": {"torch": torch.__version__, "ultralytics": ultralytics.__version__},
