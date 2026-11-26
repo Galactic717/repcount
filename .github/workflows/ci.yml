@@ -36,3 +36,7 @@ jobs:
           for _ in range(30):
               w.write(img)
           w.release()
+          res = run('clip.mp4', 'squat', device='cpu', out='annotated.mp4')
+          print(res.frames, 'frames,', len(res.people), 'tracked people,', res.reps, 'reps')
+          assert res.frames == 30 and len(res.people) >= 1 and res.reps == 0
+          "
