@@ -24,3 +24,8 @@ def pick_angle(keypoints, joints, min_conf: float = 0.5) -> float:
     joints: one (a, b, c) index triple per body side, for example the left and the
     right hip, knee and ankle. A side is used only if all three of its points have
     confidence >= min_conf. Among usable sides the one whose weakest point is the most
+    confident wins. Returns nan when no side is usable.
+    """
+    kp = np.asarray(keypoints, dtype=float)
+    best_conf, best_angle = min_conf, float("nan")
+    for a, b, c in joints:
