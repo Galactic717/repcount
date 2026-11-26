@@ -14,3 +14,13 @@ from pathlib import Path
 import torch
 import ultralytics
 
+from repcount.metrics import match_reps
+from repcount.pipeline import run
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def cpu_name():
+    try:
+        if platform.system() == "Windows":
+            import winreg
