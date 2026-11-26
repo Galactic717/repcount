@@ -24,3 +24,10 @@ def main(argv=None):
     print(f"{res.reps} {args.exercise} reps (track id {res.main_id})")
     print(f"rep bottoms at: {', '.join(f'{t:.1f}s' for t in res.rep_times) or '-'}")
     print(
+        f"{res.frames} frames in {res.seconds:.1f}s: {res.frames / res.seconds:.1f} FPS end to end, "
+        f"{res.model_ms:.1f} ms model time per frame on {device}"
+    )
+
+
+if __name__ == "__main__":
+    main()
