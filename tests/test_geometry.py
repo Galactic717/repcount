@@ -29,3 +29,9 @@ def test_joint_angle_ignores_scale():
 
 
 def test_joint_angle_zero_length_is_nan():
+    assert math.isnan(joint_angle((0, 0), (0, 0), (1, 1)))
+
+
+def _person(conf_left, conf_right):
+    """17 keypoints; left knee bent to 90 degrees, right leg straight."""
+    kp = np.zeros((17, 3))
