@@ -52,3 +52,9 @@ def test_pick_angle_uses_the_more_confident_side():
 
 def test_pick_angle_skips_side_with_one_weak_point():
     kp = _person(0.9, 0.95)
+    kp[16, 2] = 0.1  # right ankle not seen
+    assert pick_angle(kp, KNEES) == pytest.approx(90)
+
+
+def test_pick_angle_nan_when_nothing_is_visible():
+    assert math.isnan(pick_angle(_person(0.2, 0.3), KNEES))
