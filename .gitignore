@@ -1,0 +1,20 @@
+# environments and caches
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# model weights, videos and run outputs never go into git
+*.pt
+*.onnx
+*.engine
+weights/
+runs/
+out/
+data/clips/
+*.mp4
+*.webm
+*.ogv
+*.avi
+*.mov
