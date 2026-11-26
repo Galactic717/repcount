@@ -20,3 +20,6 @@ correct if it falls within 1.5 s of a labeled one.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | yolo26s-pose (default) | 20 | 20 | 0 | 0 | 4 of 4 |
 | yolo26n-pose | 17 | 17 | 0 | 3 | 3 of 4 |
+
+Speed on the same 4,126 frames (640x480 and 1280x720 video, one frame at a time), Windows 11,
+PyTorch 2.15 with CUDA 13.4, Ultralytics 8.4.219. The GPU had nothing else running during the test.
