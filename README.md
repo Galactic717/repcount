@@ -138,3 +138,8 @@ pytest
 
 The videos and model weights are not in this repository. `data/clips.json` has the download links and
 the hand labels. `docs/frame.jpg` shows two frames of the first clip with annotations added and is shared
+under CC BY-SA 4.0 like the clip.
+
+## License
+
+AGPL-3.0, because it uses [Ultralytics](https://github.com/ultralytics/ultralytics), which is AGPL-3.0.
