@@ -38,3 +38,10 @@ def cpu_name():
 def hardware(device):
     if device != "cpu":
         return torch.cuda.get_device_name(int(device))
+    return f"{cpu_name()} ({torch.get_num_threads()} torch threads)"
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--device", default="0")
+    p.add_argument("--model", default="yolo26s-pose.pt")
