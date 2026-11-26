@@ -75,3 +75,7 @@ Limits I know about:
 4. **Counting.** The angle goes through a median of the last 5 frames to remove single-frame jumps.
    Then a rep is up, down, up again: it starts when the angle drops below the lower threshold and is
    counted when it rises above the upper one. Nothing changes between the two thresholds, so noise
+   around one of them cannot add reps. The state starts as unknown, so a video that begins at the
+   bottom of a squat does not count half a rep.
+
+   | exercise | angle | down below | up above |
