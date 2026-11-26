@@ -69,3 +69,5 @@ Limits I know about:
    between frames, so each person keeps one ID. Every ID gets its own counter. The reported count
    belongs to the person whose angle was measured on the most frames.
 3. **Angle.** Hip, knee and ankle for squats; shoulder, elbow and wrist for push-ups. The angle at the
+   middle point comes from the dot product of the two segments. The program uses the body side whose
+   three points the model is most sure about (all three at confidence 0.5 or higher), because from
