@@ -29,3 +29,7 @@ def pick_angle(keypoints, joints, min_conf: float = 0.5) -> float:
     kp = np.asarray(keypoints, dtype=float)
     best_conf, best_angle = min_conf, float("nan")
     for a, b, c in joints:
+        conf = kp[[a, b, c], 2].min()
+        if conf >= best_conf:
+            best_conf, best_angle = conf, joint_angle(kp[a, :2], kp[b, :2], kp[c, :2])
+    return best_angle
